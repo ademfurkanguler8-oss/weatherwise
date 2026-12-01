@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+html {
+  font-size: 17.5px;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* İnteraktif hava durumu arka plan animasyonları */
+@keyframes rainFall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(10deg);
+  }
+  100% {
+    transform: translate3d(-24px, 110vh, 0) rotate(10deg);
+  }
+}
+
+@keyframes snowFall {
+  0% {
+    transform: translate3d(0, -5vh, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(28px, 105vh, 0);
+    opacity: 0.2;
+  }
+}
+
+@keyframes cloudDrift {
+  0% {
+    transform: translate3d(-10%, 0, 0);
+  }
+  50% {
+    transform: translate3d(18%, 8px, 0);
+  }
+  100% {
+    transform: translate3d(-10%, 0, 0);
+  }
+}
+
+@keyframes lightningFlash {
+  0%, 92%, 96%, 100% {
+    opacity: 0;
+  }
+  93%, 95% {
+    opacity: 0.65;
+  }
+}
+
+.weather-rain-drop {
+  animation: rainFall linear infinite;
+}
+
+.weather-snow-flake {
+  animation: snowFall linear infinite;
+}
+
+.weather-cloud-drift {
+  animation: cloudDrift 22s ease-in-out infinite;
+}
+
+.weather-lightning {
+  animation: lightningFlash 7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .weather-rain-drop,
+  .weather-snow-flake,
+  .weather-cloud-drift,
+  .weather-lightning {
+    animation: none;
+  }
+}
+
+/* Apple Liquid Glass tema yüzeyi */
+[data-visual-style="liquid-glass"] section,
+[data-visual-style="liquid-glass"] header {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(255, 255, 255, 0.1) 50%,
+    rgba(255, 255, 255, 0.2) 100%
+  );
+  backdrop-filter: blur(20px) saturate(190%);
+  -webkit-backdrop-filter: blur(20px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.58);
+  box-shadow:
+    inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.85),
+    inset -1px -1px 2px rgba(255, 255, 255, 0.25),
+    0 16px 40px -12px rgba(15, 23, 42, 0.18);
+}
+
+.dark [data-visual-style="liquid-glass"] section,
+.dark [data-visual-style="liquid-glass"] header {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.05) 55%,
+    rgba(255, 255, 255, 0.09) 100%
+  );
+  backdrop-filter: blur(22px) saturate(185%);
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow:
+    inset 1px 1px 1.5px rgba(255, 255, 255, 0.35),
+    inset -1px -1px 2px rgba(255, 255, 255, 0.08),
+    0 20px 44px -12px rgba(0, 0, 0, 0.5);
+}
+
+[data-visual-style="liquid-glass"] section {
+  border-radius: 1.75rem;
+}
+
+[data-visual-style="liquid-glass"] section .rounded-xl {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.38);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.dark [data-visual-style="liquid-glass"] section .rounded-xl {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+/* ─── Liquid Glass Renk Tonları (iPhone Glass Tint) ──────────────────────────── */
+[data-visual-style="liquid-glass"][data-glass-tint="pink"] section,
+[data-visual-style="liquid-glass"][data-glass-tint="pink"] header {
+  background: linear-gradient(
+    135deg,
+    rgba(244, 114, 182, 0.24) 0%,
+    rgba(236, 72, 153, 0.08) 55%,
+    rgba(255, 255, 255, 0.14) 100%
+  );
+  border-color: rgba(244, 114, 182, 0.42);
+}
+
+[data-visual-style="liquid-glass"][data-glass-tint="amber"] section,
+[data-visual-style="liquid-glass"][data-glass-tint="amber"] header {
+  background: linear-gradient(
+    135deg,
+    rgba(251, 191, 36, 0.22) 0%,
+    rgba(245, 158, 11, 0.08) 55%,
+    rgba(255, 255, 255, 0.14) 100%
+  );
+  border-color: rgba(251, 191, 36, 0.42);
+}
+
+[data-visual-style="liquid-glass"][data-glass-tint="purple"] section,
+[data-visual-style="liquid-glass"][data-glass-tint="purple"] header {
+  background: linear-gradient(
+    135deg,
+    rgba(167, 139, 250, 0.24) 0%,
+    rgba(139, 92, 246, 0.08) 55%,
+    rgba(255, 255, 255, 0.14) 100%
+  );
+  border-color: rgba(167, 139, 250, 0.42);
+}
+
+[data-visual-style="liquid-glass"][data-glass-tint="emerald"] section,
+[data-visual-style="liquid-glass"][data-glass-tint="emerald"] header {
+  background: linear-gradient(
+    135deg,
+    rgba(52, 211, 153, 0.22) 0%,
+    rgba(16, 185, 129, 0.08) 55%,
+    rgba(255, 255, 255, 0.14) 100%
+  );
+  border-color: rgba(52, 211, 153, 0.42);
+}
